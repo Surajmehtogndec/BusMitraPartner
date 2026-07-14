@@ -1,0 +1,1917 @@
+@charset "UTF-8";
+
+/* ==========================================================
+      BUSMITRA ENTERPRISE UI THEME
+      PART 1 - ROOT + BODY + SIDEBAR + LOGO
+========================================================== */
+
+:root{
+
+    /* ==========================
+       Brand Colors
+    ========================== */
+
+    --primary:#4DA3FF;
+    --primary-hover:#2E8EFF;
+
+    --secondary:#7C4DFF;
+
+    --accent:#00D4FF;
+
+    /* ==========================
+       Sidebar
+    ========================== */
+
+    --sidebar-bg:
+        linear-gradient(
+            180deg,
+            #1A1F2E 0%,
+            #151C28 45%,
+            #111827 100%
+        );
+
+    --glass:
+        rgba(255,255,255,.05);
+
+    --glass-hover:
+        rgba(255,255,255,.08);
+
+    --glass-active:
+        linear-gradient(
+            135deg,
+            #36D1FF,
+            #4DA3FF,
+            #7C4DFF
+        );
+
+    /* ==========================
+       Text
+    ========================== */
+
+    --text:
+        rgba(255,255,255,.72);
+
+    --text-light:
+        rgba(255,255,255,.92);
+
+    --heading:
+        #101828;
+
+    --body-text:
+        #667085;
+
+    --white:#ffffff;
+
+    /* ==========================
+       Borders
+    ========================== */
+
+    --border:
+        rgba(255,255,255,.08);
+
+    --card-border:
+        rgba(15,23,42,.06);
+
+    /* ==========================
+       Shadows
+    ========================== */
+
+    --shadow:
+
+        0 20px 45px rgba(0,0,0,.28);
+
+    --shadow-soft:
+
+        0 12px 30px rgba(15,23,42,.08);
+
+    --brand-glow:
+
+        rgba(77,163,255,.35);
+
+}
+
+
+/* =====================================================
+      BODY
+===================================================== */
+
+body{
+
+    background:
+
+        radial-gradient(
+            circle at top right,
+            rgba(77,163,255,.10),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            rgba(124,77,255,.05),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            180deg,
+            #F8FAFC,
+            #F3F7FC
+        ) !important;
+
+    font-family:
+
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif !important;
+
+    color:#101828;
+
+    text-rendering:optimizeLegibility;
+
+    -webkit-font-smoothing:antialiased;
+
+    overflow-x:hidden;
+
+}
+
+
+/* =====================================================
+      SIDEBAR
+===================================================== */
+
+.bg-menu-theme{
+
+    background:var(--sidebar-bg)!important;
+
+    backdrop-filter:blur(40px);
+
+    -webkit-backdrop-filter:blur(40px);
+
+    border-right:1px solid rgba(255,255,255,.05);
+
+    box-shadow:
+
+        0 25px 60px rgba(0,0,0,.30);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+/* Premium Glow */
+
+.bg-menu-theme::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-180px;
+
+    right:-120px;
+
+    width:320px;
+
+    height:320px;
+
+    background:
+
+        radial-gradient(
+
+            rgba(77,163,255,.15),
+
+            transparent 70%
+
+        );
+
+    pointer-events:none;
+
+}
+
+
+/* Border Light */
+
+.bg-menu-theme::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    right:0;
+
+    width:1px;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            transparent,
+
+            rgba(255,255,255,.08),
+
+            transparent
+
+        );
+
+}
+
+
+/* =====================================================
+      LOGO AREA
+===================================================== */
+
+.menu .app-brand.demo{
+
+    height:82px;
+
+    padding:0 24px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    border-bottom:
+
+        1px solid rgba(255,255,255,.06);
+
+}
+
+
+/* =====================================================
+      LOGO IMAGE
+===================================================== */
+
+.app-brand-logo{
+
+    transition:.35s;
+
+}
+
+.app-brand-logo img{
+
+    width:42px;
+
+    height:auto;
+
+}
+
+.menu:hover .app-brand-logo{
+
+    transform:
+
+        rotate(-4deg)
+        scale(1.05);
+
+}
+
+
+/* =====================================================
+      LOGO TEXT
+===================================================== */
+
+.app-brand-text{
+
+    margin-left:12px;
+
+    font-size:32px;
+
+    font-weight:800;
+
+    letter-spacing:-.4px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            #FFFFFF,
+
+            #F5F5F5,
+
+            #4DA3FF
+
+        );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+
+}
+
+
+/* =====================================================
+      COLLAPSE BUTTON
+===================================================== */
+
+.layout-menu-toggle{
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(255,255,255,.08)!important;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    transition:.35s;
+
+}
+
+.layout-menu-toggle:hover{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #36D1FF,
+
+            #4DA3FF
+
+        )!important;
+
+    color:#fff!important;
+
+    transform:rotate(180deg);
+
+}
+
+
+/* =====================================================
+      MENU ITEMS
+===================================================== */
+
+.bg-menu-theme .menu-inner{
+
+    padding:18px 0;
+
+}
+
+.bg-menu-theme .menu-inner>.menu-item{
+
+    margin:8px 14px;
+
+    position:relative;
+
+}
+
+
+/* =====================================================
+      MENU LINK
+===================================================== */
+
+.bg-menu-theme .menu-link{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    height:50px;
+
+    padding:0 18px;
+
+    border-radius:16px;
+
+    color:var(--text)!important;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:.2px;
+
+    overflow:hidden;
+
+    transition:all .35s cubic-bezier(.175,.885,.32,1.2);
+
+}
+
+
+/* =====================================================
+      ICON
+===================================================== */
+
+.bg-menu-theme .menu-icon{
+
+    width:22px;
+
+    font-size:20px;
+
+    margin-right:14px;
+
+    color:inherit!important;
+
+    transition:.35s;
+
+}
+
+
+/* =====================================================
+      MENU TEXT
+===================================================== */
+
+.bg-menu-theme .menu-link div,
+
+.bg-menu-theme .menu-link span{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+/* =====================================================
+      HOVER
+===================================================== */
+
+.bg-menu-theme .menu-item>.menu-link:hover{
+
+    background:rgba(255,255,255,.08)!important;
+
+    color:#FFFFFF!important;
+
+    transform:translateX(6px);
+
+    box-shadow:
+
+        inset 0 0 0 1px rgba(255,255,255,.04);
+
+}
+
+.bg-menu-theme .menu-item>.menu-link:hover .menu-icon{
+
+    color:#4DA3FF!important;
+
+    transform:scale(1.12);
+
+}
+
+
+/* =====================================================
+      ACTIVE
+===================================================== */
+
+.bg-menu-theme .menu-item.active>.menu-link,
+
+.bg-menu-theme .menu-item.open>.menu-link{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #36D1FF,
+
+            #4DA3FF,
+
+            #7C4DFF
+
+        )!important;
+
+    color:#FFFFFF!important;
+
+    box-shadow:
+
+        0 12px 28px rgba(77,163,255,.35),
+
+        inset 0 1px 1px rgba(255,255,255,.25);
+
+}
+
+
+/* =====================================================
+      ACTIVE ICON
+===================================================== */
+
+.bg-menu-theme .menu-item.active .menu-icon,
+
+.bg-menu-theme .menu-item.open .menu-icon{
+
+    color:#FFFFFF!important;
+
+}
+
+
+/* =====================================================
+      ACTIVE INDICATOR
+===================================================== */
+
+.bg-menu-theme .menu-item.active>.menu-link::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:16px;
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#FFFFFF;
+
+    box-shadow:
+
+        0 0 12px rgba(255,255,255,.8);
+
+}
+
+
+/* =====================================================
+      LEFT INDICATOR
+===================================================== */
+
+.bg-menu-theme .menu-item.active>.menu-link::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-14px;
+
+    top:15%;
+
+    width:5px;
+
+    height:70%;
+
+    border-radius:50px;
+
+    background:
+
+        linear-gradient(
+
+            #36D1FF,
+
+            #4DA3FF
+
+        );
+
+}
+
+
+/* =====================================================
+      RIPPLE EFFECT
+===================================================== */
+
+.bg-menu-theme .menu-link::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.10);
+
+    transition:.45s;
+
+}
+
+.bg-menu-theme .menu-link:hover::before{
+
+    width:260px;
+
+    height:260px;
+
+}
+
+
+/* =====================================================
+      MENU HEADER
+===================================================== */
+
+.bg-menu-theme .menu-header{
+
+    margin:24px 20px 10px;
+
+    color:rgba(255,255,255,.35)!important;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+.menu-header::before{
+
+    display:none!important;
+
+}
+
+
+/* =====================================================
+      SUB MENU
+===================================================== */
+
+.bg-menu-theme .menu-sub{
+
+    margin-top:6px;
+
+}
+
+.bg-menu-theme .menu-sub>.menu-item{
+
+    margin:4px 0 4px 16px;
+
+}
+
+.bg-menu-theme .menu-sub>.menu-item>.menu-link{
+
+    height:44px;
+
+    border-radius:14px;
+
+    font-size:13px;
+
+    color:rgba(255,255,255,.60)!important;
+
+}
+
+.bg-menu-theme .menu-sub>.menu-item>.menu-link:hover{
+
+    background:rgba(255,255,255,.06)!important;
+
+    color:#FFFFFF!important;
+
+}
+
+.bg-menu-theme .menu-sub>.menu-item.active>.menu-link{
+
+    background:rgba(77,163,255,.16)!important;
+
+    color:#4DA3FF!important;
+
+}
+
+.bg-menu-theme .menu-sub>.menu-item>.menu-link::before{
+
+    display:none;
+
+}
+
+
+/* =====================================================
+      MENU ARROW
+===================================================== */
+
+.bg-menu-theme .menu-toggle::after{
+
+    transition:.35s;
+
+}
+
+.bg-menu-theme .menu-item.open>.menu-link .menu-toggle::after{
+
+    transform:rotate(90deg);
+
+}
+
+
+/* =====================================================
+      SCROLLBAR
+===================================================== */
+
+.bg-menu-theme .ps__rail-y{
+
+    opacity:1!important;
+
+}
+
+.bg-menu-theme .ps__thumb-y{
+
+    width:6px;
+
+    border-radius:20px;
+
+    background:
+
+        linear-gradient(
+
+            #4DA3FF,
+
+            #7C4DFF
+
+        )!important;
+
+}
+
+.bg-menu-theme .ps__thumb-y:hover{
+
+    width:8px;
+
+}
+
+
+/* =====================================================
+      ANIMATION
+===================================================== */
+
+.menu-item,
+
+.menu-link,
+
+.menu-icon,
+
+.menu-sub{
+
+    transition:
+
+        all .35s cubic-bezier(.175,.885,.32,1.2);
+
+}
+
+
+/*=====================================================
+      CARDS
+=====================================================*/
+
+.card{
+
+    border:none!important;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(24px);
+
+    -webkit-backdrop-filter:blur(24px);
+
+    box-shadow:
+        0 10px 35px rgba(17,24,39,.08);
+
+    overflow:hidden;
+
+    transition:all .35s ease;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+        0 22px 45px rgba(17,24,39,.12);
+
+}
+
+.card-header{
+
+    background:transparent;
+
+    border-bottom:1px solid rgba(77,163,255,.08);
+
+    padding:18px 22px;
+
+}
+
+.card-title{
+
+    color:#1A1F2E;
+
+    font-weight:700;
+
+}
+
+
+/*=====================================================
+      TABLE
+=====================================================*/
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead th{
+
+    background:#F8FBFF;
+
+    color:#64748B;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    border:none;
+
+    padding:16px;
+
+}
+
+.table tbody td{
+
+    vertical-align:middle;
+
+    border-color:#F1F5F9;
+
+    padding:16px;
+
+}
+
+.table-hover tbody tr{
+
+    transition:.3s;
+
+}
+
+.table-hover tbody tr:hover{
+
+    background:#F8FBFF;
+
+    transform:scale(1.003);
+
+}
+
+.table-responsive{
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+
+/*=====================================================
+      BUTTONS
+=====================================================*/
+
+.btn{
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    transition:all .3s ease;
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(
+        135deg,
+        #4DA3FF,
+        #60B5FF
+    );
+
+    border:none;
+
+    box-shadow:
+        0 12px 24px rgba(77,163,255,.25);
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 18px 35px rgba(77,163,255,.35);
+
+}
+
+.btn-outline-secondary{
+
+    border:1px solid rgba(77,163,255,.20);
+
+    color:#1A1F2E;
+
+    background:#fff;
+
+}
+
+.btn-outline-secondary:hover{
+
+    background:#EEF6FF;
+
+    color:#4DA3FF;
+
+    border-color:#4DA3FF;
+
+}
+
+
+/*=====================================================
+      FORM CONTROLS
+=====================================================*/
+
+.form-control,
+.form-select{
+
+    height:48px;
+
+    border-radius:14px;
+
+    border:1px solid #E5E7EB;
+
+    background:#FCFCFD;
+
+    transition:.3s;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#4DA3FF;
+
+    box-shadow:
+        0 0 0 4px rgba(77,163,255,.15);
+
+    background:#fff;
+
+}
+
+.form-label{
+
+    font-weight:600;
+
+    color:#475467;
+
+    margin-bottom:8px;
+
+}
+
+
+/*=====================================================
+      INPUT GROUP
+=====================================================*/
+
+.input-group-text{
+
+    background:#F8FBFF;
+
+    border:1px solid #E5E7EB;
+
+    color:#4DA3FF;
+
+}
+
+
+/*=====================================================
+      BADGES
+=====================================================*/
+
+.badge{
+
+    border-radius:30px;
+
+    padding:8px 16px;
+
+    font-weight:700;
+
+    font-size:12px;
+
+}
+
+.bg-label-primary{
+
+    background:#EEF6FF!important;
+
+    color:#4DA3FF!important;
+
+}
+
+.bg-label-success{
+
+    background:#ECFDF3!important;
+
+    color:#16A34A!important;
+
+}
+
+.bg-label-danger{
+
+    background:#FEF2F2!important;
+
+    color:#DC2626!important;
+
+}
+
+.bg-label-warning{
+
+    background:#FFF7ED!important;
+
+    color:#EA580C!important;
+
+}
+
+.bg-label-secondary{
+
+    background:#F3F4F6!important;
+
+    color:#6B7280!important;
+
+}
+
+
+/*=====================================================
+      DROPDOWN
+=====================================================*/
+
+.dropdown-menu{
+
+    border:none;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 18px 40px rgba(17,24,39,.12);
+
+}
+
+.dropdown-item{
+
+    border-radius:12px;
+
+}
+
+.dropdown-item:hover{
+
+    background:#EEF6FF;
+
+    color:#4DA3FF;
+
+}
+
+
+/*=====================================================
+      PAGINATION
+=====================================================*/
+
+.page-link{
+
+    border:none;
+
+    color:#64748B;
+
+    border-radius:12px;
+
+    margin:0 3px;
+
+}
+
+.page-item.active .page-link{
+
+    background:#4DA3FF;
+
+    color:#fff;
+
+}
+
+
+/*=====================================================
+      SCROLLBAR
+=====================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F1F5F9;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+        180deg,
+        #4DA3FF,
+        #7CC3FF
+    );
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#4DA3FF;
+
+}
+
+
+/*=====================================================
+      SELECTION
+=====================================================*/
+
+::selection{
+
+    background:#4DA3FF;
+
+    color:#fff;
+
+}
+
+
+/*=====================================================
+      ANIMATIONS
+=====================================================*/
+
+*{
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+
+}
+
+
+/*=====================================================
+      RESPONSIVE
+=====================================================*/
+
+@media(max-width:991px){
+
+.card{
+
+    border-radius:18px;
+
+}
+
+.layout-navbar{
+
+    border-radius:16px;
+
+}
+
+.table thead{
+
+    display:none;
+
+}
+
+.table tbody tr{
+
+    display:block;
+
+    margin-bottom:18px;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 8px 20px rgba(17,24,39,.08);
+
+}
+
+.table tbody td{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border:none;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.btn{
+
+    width:100%;
+
+}
+
+.card{
+
+    border-radius:16px;
+
+}
+
+.form-control,
+.form-select{
+
+    height:46px;
+
+}
+
+}
+
+
+/*=====================================================
+      DASHBOARD STAT CARDS
+=====================================================*/
+
+.stat-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.96),
+        rgba(248,251,255,.96)
+    );
+
+    border:1px solid rgba(77,163,255,.08);
+
+    box-shadow:
+        0 15px 35px rgba(17,24,39,.08);
+
+    transition:all .35s ease;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 25px 50px rgba(17,24,39,.15);
+
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:5px;
+
+    height:100%;
+
+    background:linear-gradient(
+        180deg,
+        #4DA3FF,
+        #7CC3FF
+    );
+
+}
+
+.stat-icon{
+
+    width:64px;
+
+    height:64px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+    background:rgba(77,163,255,.10);
+
+    color:#4DA3FF;
+
+}
+
+.stat-value{
+
+    font-size:34px;
+
+    font-weight:800;
+
+    color:#1A1F2E;
+
+}
+
+.stat-title{
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
+
+
+/*=====================================================
+      PROGRESS BAR
+=====================================================*/
+
+.progress{
+
+    height:10px;
+
+    border-radius:30px;
+
+    background:#EDF2F7;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    border-radius:30px;
+
+    background:linear-gradient(
+        90deg,
+        #4DA3FF,
+        #7CC3FF
+    );
+
+}
+
+
+/*=====================================================
+      TIMELINE
+=====================================================*/
+
+.timeline-item{
+
+    position:relative;
+
+    padding-left:45px;
+
+    margin-bottom:28px;
+
+}
+
+.timeline-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:12px;
+
+    top:0;
+
+    width:2px;
+
+    height:100%;
+
+    background:#D9EAFD;
+
+}
+
+.timeline-dot{
+
+    position:absolute;
+
+    left:2px;
+
+    top:5px;
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:#4DA3FF;
+
+    border:4px solid #fff;
+
+    box-shadow:
+        0 0 0 3px rgba(77,163,255,.15);
+
+}
+
+
+/*=====================================================
+      ACTIVITY LIST
+=====================================================*/
+
+.activity-item{
+
+    padding:16px;
+
+    border-radius:16px;
+
+    transition:.3s;
+
+}
+
+.activity-item:hover{
+
+    background:#F8FBFF;
+
+    transform:translateX(5px);
+
+}
+
+
+/*=====================================================
+      CHART CARD
+=====================================================*/
+
+.chart-card{
+
+    min-height:360px;
+
+}
+
+.chart-placeholder{
+
+    height:300px;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        135deg,
+        #F8FBFF,
+        #EEF6FF
+    );
+
+}
+
+
+/*=====================================================
+      FLOATING ACTION BUTTON
+=====================================================*/
+
+.fab{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #4DA3FF,
+        #7CC3FF
+    );
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 20px 40px rgba(77,163,255,.35);
+
+    transition:.35s;
+
+    z-index:999;
+
+}
+
+.fab:hover{
+
+    transform:
+        scale(1.08)
+        rotate(90deg);
+
+}
+
+
+/*=====================================================
+      PULSE ANIMATION
+=====================================================*/
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+.pulse{
+
+    animation:pulse 2s infinite;
+
+}
+
+
+/*=====================================================
+      SHIMMER LOADING
+=====================================================*/
+
+.loading{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.loading::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.6),
+
+        transparent
+
+    );
+
+    animation:loading 1.6s infinite;
+
+}
+
+@keyframes loading{
+
+100%{
+
+left:150%;
+
+}
+
+}
+
+
+/*=====================================================
+      HOVER GLOW
+=====================================================*/
+
+.glow:hover{
+
+    box-shadow:
+
+        0 0 25px rgba(77,163,255,.25);
+
+}
+
+
+/*=====================================================
+      ICON CONTAINERS
+=====================================================*/
+
+.icon-box{
+
+    width:52px;
+
+    height:52px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:16px;
+
+    background:#EEF6FF;
+
+    color:#4DA3FF;
+
+    font-size:22px;
+
+}
+
+
+/*=====================================================
+      PREMIUM DIVIDER
+=====================================================*/
+
+.divider{
+
+    height:1px;
+
+    background:linear-gradient(
+
+        to right,
+
+        transparent,
+
+        rgba(77,163,255,.20),
+
+        transparent
+
+    );
+
+}
+
+
+/*=====================================================
+      GLASS EFFECT
+=====================================================*/
+
+.glass{
+
+    background:rgba(255,255,255,.65);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.45);
+
+}
+
+
+/*=====================================================
+      STATUS DOTS
+=====================================================*/
+
+.status-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    margin-right:6px;
+
+}
+
+.status-online{
+
+    background:#22C55E;
+
+}
+
+.status-warning{
+
+    background:#F59E0B;
+
+}
+
+.status-danger{
+
+    background:#EF4444;
+
+}
+
+
+/*=====================================================
+      PAGE ANIMATION
+=====================================================*/
+
+@keyframes fadeUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.card,
+.stat-card,
+.table-responsive{
+
+    animation:fadeUp .6s ease;
+
+} 
+
+
+/*=====================================================
+      add document section css
+
+=====================================================*/
+
+.page-header-glass{
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(28px);
+    border:1px solid rgba(77,163,255,.15);
+    border-radius:24px;
+    padding:22px 25px;
+    box-shadow:0 15px 35px rgba(77,163,255,.08);
+}
+
+.glass-alert{
+    background:rgba(255,255,255,.70);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(77,163,255,.15);
+    border-radius:18px;
+}
+
+.glass-input:focus{
+    border-color:#4DA3FF!important;
+    box-shadow:0 0 0 5px rgba(77,163,255,.15)!important;
+}
+
+.input-group-text{
+    background:#EEF7FF!important;
+    color:#4DA3FF!important;
+    border-color:rgba(77,163,255,.20)!important;
+}
+
+.upload-icon{
+    color:#4DA3FF;
+}
+
+.glass-upload{
+    border:2px dashed rgba(77,163,255,.35);
+}
+
+.glass-upload:hover{
+    border-color:#4DA3FF;
+    box-shadow:0 20px 40px rgba(77,163,255,.18);
+}
+
+.ios-switch:checked{
+    background:#4DA3FF!important;
+    border-color:#4DA3FF!important;
+}
+
+.premium-btn{
+    background:linear-gradient(135deg,#4DA3FF,#3B82F6)!important;
+}
+
+.premium-btn:hover{
+    box-shadow:0 18px 40px rgba(77,163,255,.35);
+}
+
+@media(max-width:991px){
+
+.page-header-glass{
+    padding:18px;
+}
+
+.glass-card{
+    margin-bottom:20px;
+}
+
+.card-header h5{
+    font-size:18px;
+}
+
+.upload-zone{
+    padding:35px 15px;
+}
+
+.upload-icon{
+    font-size:46px;
+}
+
+}
+
+@media(max-width:576px){
+
+.page-header-glass{
+    text-align:center;
+}
+
+.page-header-glass .btn{
+    width:100%;
+}
+
+.form-label{
+    font-size:13px;
+}
+
+.glass-input{
+    height:50px;
+}
+
+.btn{
+    width:100%;
+}
+
+}
+
+
+
+
+/* =========================================================
+   FLEET DIRECTORY (ALL BUSES) SPECIFIC STYLES
+   ========================================================= */
+
+/* Bus Thumbnail Styling (Apple App Icon Style) */
+.bus-thumbnail-box {
+  width: 55px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Fallback Icon sizing inside thumbnail */
+.bus-thumbnail-box i {
+  color: #94a3b8;
+}
+
+/* Secondary/Idle Badge */
+.bg-secondary-soft { background-color: #f1f5f9; }
+.border-secondary-subtle { border-color: #e2e8f0 !important; }
+
+/* Live Tracking Pulse (Green) */
+@keyframes pulse-success-dot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 4px rgba(22, 163, 74, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.pulse-success {
+  animation: pulse-success-dot 2s infinite;
+  border-radius: 50%;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+}

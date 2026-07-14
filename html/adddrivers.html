@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>BusMitra - Add New Driver</title>
+    <meta name="description" content="BusMitra - Live Bus Tracking & Fleet Management" />
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
+
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <script src="../assets/vendor/js/helpers.js"></script>
+    <script src="../assets/js/config.js"></script>
+<style>
+    /* =========================================================
+   50-50 SPLIT FORM BUTTONS 
+   ========================================================= */
+
+/* Cancel Button (Light Blue Outline) */
+.btn-custom-cancel {
+  background-color: #ffffff;
+  color: #2c4a70; /* Deep blue text */
+  border: 1px solid #bcdcff; /* Very soft blue border */
+  padding: 0.8rem 1rem;
+}
+
+.btn-custom-cancel:hover {
+  background-color: #f4f9ff; /* Subtle blue tint on hover */
+  border-color: #7abaff;
+  color: #1e3350;
+  transform: translateY(-1px);
+}
+
+/* Save Document Button (Solid Soft Blue) */
+.btn-custom-save {
+  background-color: #5bb0ff; /* Bright soft blue */
+  color: #ffffff !important;
+  border: none;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 6px 16px rgba(91, 176, 255, 0.35); /* Soft matching shadow */
+}
+
+.btn-custom-save:hover {
+  background-color: #4a9be6; /* Slightly darker on hover */
+  box-shadow: 0 8px 20px rgba(91, 176, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Smooth Transition */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+    </style>
+
+</head>
+
+<body>
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Menu -->
+
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+                <div class="app-brand demo">
+                    <a href="index.html" class="app-brand-link">
+                        <span class="app-brand-logo demo ">
+                            <!-- Premium BusMitra SVG Logo -->
+                            <svg width="180" height="42" viewBox="0 0 180 42" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Ultra Premium Cyan to Purple Gradient (Matches your screenshot) -->
+                                    <linearGradient id="premiumGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00F2FE" />
+                                        <stop offset="50%" stop-color="#4FACFE" />
+                                        <stop offset="100%" stop-color="#8A2BE2" />
+                                    </linearGradient>
+
+                                    <!-- Subtle Glow Effect -->
+                                    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="3" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+
+                                <!-- Modern Bus Icon -->
+                                <g transform="translate(0, 2)">
+                                    <!-- Main Bus Body -->
+                                    <rect x="2" y="2" width="32" height="28" rx="8" fill="url(#premiumGradient)" />
+
+                                    <!-- Windshield (Glass look matching dark theme) -->
+                                    <rect x="6" y="8" width="24" height="10" rx="3" fill="#0F172A" />
+                                    <!-- Subtle Light Glare on Windshield -->
+                                    <path d="M8 10 Q 18 10 28 14" stroke="#FFFFFF" stroke-width="1.5"
+                                        stroke-linecap="round" opacity="0.3" />
+
+                                    <!-- Headlights -->
+                                    <circle cx="10" cy="24" r="2.5" fill="#FFFFFF" filter="url(#glow)" />
+                                    <circle cx="26" cy="24" r="2.5" fill="#FFFFFF" filter="url(#glow)" />
+
+                                    <!-- Front Grill -->
+                                    <rect x="15" y="23" width="6" height="2" rx="1" fill="#FFFFFF" opacity="0.6" />
+
+                                    <!-- Tires -->
+                                    <rect x="6" y="30" width="6" height="5" rx="2" fill="url(#premiumGradient)" />
+                                    <rect x="24" y="30" width="6" height="5" rx="2" fill="url(#premiumGradient)" />
+                                </g>
+
+                                <!-- Brand Text -->
+                                <text x="46" y="28"
+                                    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif"
+                                    font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">
+                                    Bus<tspan fill="url(#premiumGradient)">Mitra</tspan>
+                                </text>
+                            </svg>
+                        </span>
+
+                    </a>
+
+                    <a href="javascript:void(0);"
+                        class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+                        <i class="bx bx-chevron-left bx-sm align-middle"></i>
+                    </a>
+                </div>
+
+                <div class="menu-inner-shadow"></div>
+
+                <ul class="menu-inner py-1">
+                    <!-- Dashboard -->
+                    <li class="menu-item active">
+                        <a href="index.html" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                            <div data-i18n="Analytics">Dashboard</div>
+                        </a>
+                    </li>
+
+
+
+                    <li class="menu-header small text-uppercase">
+                        <span class="menu-header-text">Fleet Management</span>
+                    </li>
+                    <li class="menu-item">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                            <i class="menu-icon tf-icons bx bxs-bus"></i>
+                            <div data-i18n="ManageBuses">Manage Buses</div>
+                        </a>
+                        <ul class="menu-sub">
+                            <li class="menu-item">
+                                <a href="allbuses.html" class="menu-link">
+                                    <div data-i18n="AllBuses">All Buses</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="addbus.html" class="menu-link">
+                                    <div data-i18n="AddNewBus">Add New Bus</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="javascript:void(0)" class="menu-link menu-toggle">
+
+                                    <div data-i18n="documents">Documents & Compliance</div>
+                                </a>
+                                <ul class="menu-sub">
+                                    <li class="menu-item">
+                                        <a href="alldocuments.html" class="menu-link">
+                                            <div data-i18n="viewdocuments">View Documents</div>
+                                        </a>
+                                    </li>
+                                    <li class="menu-item">
+                                        <a href="adddocument.html" class="menu-link">
+                                            <div data-i18n="addnewdocument">Add New Document</div>
+                                        </a>
+
+                                </ul>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <div data-i18n="busallocations">Bus Allocations</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                            <i class="menu-icon tf-icons bx bx-map-alt"></i>
+                            <div data-i18n="route&stops">Route & Stops</div>
+                        </a>
+                        <ul class="menu-sub">
+                            <li class="menu-item">
+                                <a href="allroutes.html" class="menu-link">
+                                    <div data-i18n="allroutes">All Routes</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="addroutes.html" class="menu-link">
+                                    <div data-i18n="addnewroute">Add New Route</div>
+                                </a>
+                            </li>
+                         
+                            <li class="menu-item">
+                                <a href="routetopology.html" class="menu-link">
+                                    <div data-i18n="routetopology">Route Topology</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                            <i class="menu-icon tf-icons bx bx-id-card"></i>
+                            <div data-i18n="drivers">Drivers</div>
+                        </a>
+                        <ul class="menu-sub">
+                            <li class="menu-item">
+                                <a href="alldrivers.html" class="menu-link">
+                                    <div data-i18n="All Drivers">All Drivers</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="adddrivers.html" class="menu-link">
+                                    <div data-i18n="addnewdriver">Add New Driver</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                            <i class="menu-icon tf-icons bx bx-user-voice"></i>
+                            <div data-i18n="Conductors">Conductors</div>
+                        </a>
+                        <ul class="menu-sub">
+                            <li class="menu-item">
+                                <a href="allconductors.html" class="menu-link">
+                                    <div data-i18n="All Conductors">All Conductors</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="addconductors.html" class="menu-link">
+                                    <div data-i18n="addnewconductor">Add New Conductor</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <!-- Components -->
+                    <li class="menu-header small text-uppercase"><span class="menu-header-text">Operations</span></li>
+                    <!-- Cards -->
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-calendar-check"></i>
+                            <div data-i18n="schedules">Schedules</div>
+                        </a>
+                    </li>
+
+
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-file"></i>
+                            <div data-i18n="reports">Reports</div>
+                        </a>
+                    </li>
+
+                    <!-- System -->
+                    <li class="menu-header small text-uppercase"><span class="menu-header-text">System</span></li>
+
+
+                    <!-- settings -->
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-cog"></i>
+                            <div data-i18n="Settings">Settings</div>
+                        </a>
+                    </li>
+                    <!-- Misc -->
+                    <li class="menu-header small text-uppercase"><span class="menu-header-text">Misc</span></li>
+                    <li class="menu-item">
+                        <a href="#" target="_blank" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-support"></i>
+                            <div data-i18n="Support">Support</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" target="_blank" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-file"></i>
+                            <div data-i18n="Documentation">Documentation</div>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!-- / Menu -->
+
+            <div class="layout-page">
+
+                <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+                    id="layout-navbar">
+                    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+                        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                            <i class="bx bx-menu bx-sm"></i>
+                        </a>
+                    </div>
+
+                    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+                        <div class="navbar-nav align-items-center">
+                            <div class="nav-item d-flex align-items-center">
+                                <i class="bx bx-search fs-4 lh-0"></i>
+                                <input type="text" class="form-control border-0 shadow-none" placeholder="Search..."
+                                    aria-label="Search..." />
+                            </div>
+                        </div>
+
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item lh-1 me-3">
+                                <a href="javascript:void(0);" class="nav-link style-switcher-toggle hide-arrow"
+                                    id="theme-toggle">
+                                    <i class="bx bx-sm bx-moon"></i>
+                                </a>
+                            </li>
+                            <!-- Notification -->
+                            <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-3">
+                                <a class="nav-link dropdown-toggle hide-arrow position-relative"
+                                    href="javascript:void(0);" data-bs-toggle="dropdown">
+
+                                    <i class="bx bx-bell bx-sm"></i>
+
+                                    <span
+                                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        5
+                                    </span>
+
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end py-0" style="width:350px;">
+
+                                    <li class="dropdown-header border-bottom py-3">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <h6 class="mb-0 fw-bold">
+                                                Notifications
+                                            </h6>
+
+                                            <span class="badge bg-primary">
+                                                5 New
+                                            </span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
+                                    data-bs-toggle="dropdown">
+                                    <div class="avatar avatar-online">
+                                        <img src="../assets/img/avatars/1.png" alt
+                                            class="w-px-40 h-auto rounded-circle" />
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar avatar-online">
+                                                        <img src="../assets/img/avatars/1.png" alt
+                                                            class="w-px-40 h-auto rounded-circle" />
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <span class="fw-semibold d-block">John Doe</span>
+                                                    <small class="text-muted">Admin</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="profile.html">
+                                            <i class="bx bx-user me-2"></i>
+                                            <span class="align-middle">My Profile</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="auth-login-basic.html">
+                                            <i class="bx bx-power-off me-2"></i>
+                                            <span class="align-middle">Log Out</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                <div class="content-wrapper">
+                    <div class="container-xxl flex-grow-1 container-p-y">
+
+                        <!-- Page Header -->
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div>
+                                <h4 class="fw-bold mb-1"><span class="text-muted fw-light">Crew Management /</span> Add
+                                    Driver</h4>
+                             
+                            </div>
+                            <a href="all-drivers.html"
+                                class="btn btn-outline-secondary rounded-pill fw-semibold shadow-sm">
+                                <i class="bx bx-arrow-back me-1"></i> Back to List
+                            </a>
+                        </div>
+
+                        <form action="#" method="POST">
+                            <div class="row">
+
+                                <!-- LEFT COLUMN: Personal Information -->
+                                <div class="col-xl-7 col-lg-7 mb-4">
+                                    <div class="card premium-card h-100 border-0 shadow-sm">
+                                        <div class="card-header bg-transparent border-bottom py-3">
+                                            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+                                                <div
+                                                    class="avatar-initial rounded-circle bg-primary-subtle text-primary me-2 p-1">
+                                                    <i class="bx bx-user"></i></div>
+                                                Personal Information
+                                            </h5>
+                                        </div>
+                                        <div class="card-body pt-4">
+
+                                            <div class="row">
+                                                <!-- Employee Code -->
+                                                <div class="col-md-6 mb-4">
+                                                    <label
+                                                        class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                        for="empCode">Employee Code <span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" id="empCode" class="form-control custom-input"
+                                                        placeholder="e.g., DRV-1001" required />
+                                                </div>
+
+                                                <!-- Full Name -->
+                                                <div class="col-md-6 mb-4">
+                                                    <label
+                                                        class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                        for="fullName">Full Name <span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" id="fullName" class="form-control custom-input"
+                                                        placeholder="Legal name as per Aadhar" required />
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <!-- Date of Birth -->
+                                                <div class="col-md-6 mb-4">
+                                                    <label
+                                                        class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                        for="dob">Date of Birth <span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="date" id="dob" class="form-control custom-input"
+                                                        required />
+                                                </div>
+
+                                                <!-- Mobile Number -->
+                                                <div class="col-md-6 mb-4">
+                                                    <label
+                                                        class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                        for="mobileNo">Mobile Number <span
+                                                            class="text-danger">*</span></label>
+                                                    <div class="input-group input-group-merge">
+                                                        <span
+                                                            class="input-group-text bg-light border-end-0 fw-bold">+91</span>
+                                                        <input type="tel" id="mobileNo"
+                                                            class="form-control custom-input border-start-0 ps-0"
+                                                            placeholder="98765 43210" required />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Address -->
+                                            <div class="mb-4">
+                                                <label
+                                                    class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                    for="address">Complete Address</label>
+                                                <textarea id="address" class="form-control custom-input" rows="2"
+                                                    placeholder="House No, Street, City, State"></textarea>
+                                            </div>
+
+                                            <!-- Driver Portrait Photo -->
+                                            <div class="mb-2">
+                                                <label
+                                                    class="form-label fw-semibold text-muted text-uppercase tracking-wider">Driver
+                                                    Portrait (driver_pic) <span class="text-danger">*</span></label>
+                                                <div class="upload-zone text-center p-4">
+                                                    <div class="upload-icon mb-2">
+                                                        <i class="bx bxs-user-badge text-primary"
+                                                            style="font-size: 2.5rem;"></i>
+                                                    </div>
+                                                    <h6 class="fw-bold mb-1 text-dark">Upload Portrait Photo</h6>
+                                                    <p class="text-muted small mb-0">Clear face photo (JPG, PNG). Max
+                                                        2MB.</p>
+                                                    <input type="file" class="upload-input" accept=".jpg, .jpeg, .png"
+                                                        required />
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT COLUMN: Identity & Compliance -->
+                                <div class="col-xl-5 col-lg-5 mb-4">
+                                    <div class="card premium-card h-100 border-0 shadow-sm">
+                                        <div class="card-header bg-transparent border-bottom py-3">
+                                            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+                                                <div
+                                                    class="avatar-initial rounded-circle bg-warning-subtle text-warning me-2 p-1">
+                                                    <i class="bx bx-id-card"></i></div>
+                                                Identity & License
+                                            </h5>
+                                        </div>
+                                        <div class="card-body pt-4">
+
+                                            <!-- Aadhar Number -->
+                                            <div class="mb-4">
+                                                <label
+                                                    class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                    for="aadharNo">Aadhar Number <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" id="aadharNo" class="form-control custom-input"
+                                                    placeholder="12-digit Aadhar No" required />
+                                            </div>
+
+                                            <!-- License Type -->
+                                            <div class="mb-4">
+                                                <label
+                                                    class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                    for="licenseType">License Type <span
+                                                        class="text-danger">*</span></label>
+                                                <select id="licenseType" class="form-select custom-select" required>
+                                                    <option value="" selected disabled>Select License Category...
+                                                    </option>
+                                                    <option value="HMV">HMV (Heavy Motor Vehicle)</option>
+                                                    <option value="HPV">HPV (Heavy Passenger Vehicle)</option>
+                                                    <option value="LMV">LMV (Light Motor Vehicle)</option>
+                                                    <option value="TRANS">TRANS (Transport Vehicle)</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- License Number -->
+                                            <div class="mb-4">
+                                                <label
+                                                    class="form-label fw-semibold text-muted text-uppercase tracking-wider"
+                                                    for="licenseNo">Driving License No. <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" id="licenseNo"
+                                                    class="form-control custom-input text-uppercase"
+                                                    placeholder="e.g., PB-10-2015-1234567" required />
+                                            </div>
+
+                                            <!-- Scanned Document Upload -->
+                                            <div class="mb-2 mt-4">
+                                                <label
+                                                    class="form-label fw-semibold text-muted text-uppercase tracking-wider">Identity
+                                                    Document (document_pic) <span class="text-danger">*</span></label>
+                                                <div class="upload-zone text-center p-4"
+                                                    style="background-color: rgba(255, 149, 0, 0.02); border-color: rgba(255, 149, 0, 0.3);">
+                                                    <div class="upload-icon mb-2">
+                                                        <i class="bx bx-cloud-upload text-warning"
+                                                            style="font-size: 2.5rem;"></i>
+                                                    </div>
+                                                    <h6 class="fw-bold mb-1 text-dark">Upload License/Aadhar Scan</h6>
+                                                    <p class="text-muted small mb-0">Combined PDF or Image. Max 5MB.</p>
+                                                    <input type="file" class="upload-input"
+                                                        accept=".pdf, .jpg, .jpeg, .png" required />
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                    <div class="d-flex flex-column flex-md-row justify-content-end gap-3 mt-4">
+                    
+                        <button class="btn btn-outline-secondary rounded-pill px-4 w-100 w-md-auto">
+                    
+                            Cancel
+                    
+                        </button>
+                    
+                    
+                    
+                        <button class="btn btn-primary rounded-pill px-5 w-100 w-md-auto">
+                    
+                            <i class="bx bx-check-circle me-1"></i>
+                    
+                            Save Document
+                    
+                        </button>
+                    
+                    </div>
+                        </form>
+
+                    </div>
+
+
+                    <div class="content-backdrop fade"></div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+
+    <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../assets/vendor/js/bootstrap.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="../assets/vendor/js/menu.js"></script>
+
+    <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Ultra Premium Cyan to Purple Gradient -->
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F2FE"/>
+      <stop offset="100%" stop-color="#8A2BE2"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Apple App Icon Squircle Background -->
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  
+  <!-- Solid White Bus Body -->
+  <path d="M16 20C16 15.5817 19.5817 12 24 12H40C44.4183 12 48 15.5817 48 20V44C48 48.4183 44.4183 52 40 52H24C19.5817 52 16 48.4183 16 44V20Z" fill="#FFFFFF"/>
+  
+  <!-- Negative Space Details (Gradient Shows Through) -->
+  <!-- Windshield -->
+  <rect x="22" y="18" width="20" height="12" rx="4" fill="url(#g)"/>
+  <!-- Left Headlight -->
+  <circle cx="26" cy="42" r="4" fill="url(#g)"/>
+  <!-- Right Headlight -->
+  <circle cx="38" cy="42" r="4" fill="url(#g)"/>
+</svg>

@@ -1,0 +1,29 @@
+/* =========================================================
+   MISCELLANEOUS PAGES WRAPPER (e.g., 404 Error, Maintenance)
+   This container ensures that the error image, title, and 
+   buttons are perfectly centered on the screen, creating a 
+   clean, full-page layout without a sidebar or navbar.
+   ========================================================= */
+.misc-wrapper {
+  /* Enables Flexbox layout for easy alignment of child elements */
+  display: flex;
+  
+  /* Stacks child elements (like image -> heading -> paragraph -> button) vertically */
+  flex-direction: column;
+  
+  /* Vertically centers the stacked content within the wrapper */
+  justify-content: center;
+  
+  /* Horizontally centers the stacked content within the wrapper */
+  align-items: center;
+
+  /* Ensures the wrapper takes up the full viewport height (100vh), 
+     subtracting standard top and bottom padding/margins (1.625rem * 2).
+     This prevents unwanted vertical scrollbars while keeping it centered. */
+
+  min-height: calc(100vh - (1.625rem * 2));
+  /* Ensures all text elements inside the wrapper are center-aligned */
+  text-align: center;
+}
+
+

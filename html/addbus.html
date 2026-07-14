@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>BusMitra - Add Bus</title>
+  <meta name="description" content="BusMitra - Live Bus Tracking & Fleet Management" />
+
+  <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
+
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+
+<style>
+/* ===========================
+   ROOT VARIABLES (BusMitra Theme)
+=========================== */
+:root {
+    --theme-cyan: #0EA5E9; 
+    --theme-cyan-soft: rgba(14, 165, 233, 0.1);
+    --theme-purple: #7B4CFF; 
+    --theme-gradient: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+    --bg-main: #F4F7FE; 
+    --card-bg: #FFFFFF;
+    --border-color: #EDF2F7;
+    --text-dark: #1E293B; 
+    --text-muted: #64748B; 
+    --bg-light-soft: #F8FAFC;
+}
+
+/* ===========================
+   Body
+=========================== */
+body {
+    background: 
+        radial-gradient(circle at top right, rgba(123, 76, 255, 0.08), transparent 35%), 
+        var(--bg-main) !important;
+
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+    color: var(--text-dark);
+}
+
+/* ===========================
+   Glass Card
+=========================== */
+.ios-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-radius: 24px !important; /* Slightly rounded to match our theme */
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03) !important;
+    transition: all .45s cubic-bezier(.175,.885,.32,1.2);
+}
+
+.ios-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06) !important;
+}
+
+.ios-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+    transform: skewX(-25deg);
+    transition: 1s;
+}
+
+.ios-card:hover::before {
+    left: 150%;
+}
+
+/* ===========================
+   Inputs
+=========================== */
+.ios-input {
+    background: var(--bg-light-soft) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark) !important;
+    transition: .35s;
+}
+
+.ios-input:focus {
+    background: var(--card-bg) !important;
+    border-color: var(--theme-purple) !important;
+    box-shadow: 
+        0 0 0 4px rgba(123, 76, 255, 0.1), 
+        0 10px 20px rgba(123, 76, 255, 0.05) !important;
+    transform: translateY(-2px);
+}
+
+.ios-input::placeholder {
+    color: #94A3B8 !important;
+}
+
+/* ===========================
+   Labels
+=========================== */
+.ios-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ===========================
+   Upload Zone (Themed with Cyan)
+=========================== */
+.upload-zone {
+    position: relative;
+    overflow: hidden;
+    border: 2px dashed rgba(14, 165, 233, 0.35); /* Cyan border */
+    border-radius: 20px;
+    padding: 45px 20px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(25px);
+    transition: .4s;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.upload-zone:hover {
+    border-color: var(--theme-cyan);
+    background: var(--card-bg);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(14, 165, 233, 0.15);
+}
+
+.upload-zone::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+    transform: skewX(-25deg);
+    transition: 1s;
+}
+
+.upload-zone:hover::before {
+    left: 140%;
+}
+
+/* ===========================
+   Upload Icon
+=========================== */
+.upload-icon {
+    font-size: 56px;
+    color: var(--theme-cyan);
+    margin-bottom: 15px;
+    transition: .35s;
+}
+
+.upload-zone:hover .upload-icon {
+    transform: scale(1.1) translateY(-5px);
+    color: #0284C7; /* Darker cyan on hover */
+}
+
+/* ===========================
+   File Badge
+=========================== */
+.file-name-display {
+    font-size: 14px;
+    color: var(--theme-cyan);
+    background: var(--theme-cyan-soft);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    margin-top: 18px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===========================
+   Primary Button (Gradient Purple)
+=========================== */
+.ios-btn-primary {
+    background: var(--theme-gradient) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    padding: 14px 32px !important;
+    box-shadow: 0 8px 20px rgba(123, 76, 255, 0.25) !important;
+    transition: .35s;
+}
+
+.ios-btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(123, 76, 255, 0.35) !important;
+}
+
+/* ===========================
+   Secondary Button
+=========================== */
+.ios-btn-secondary {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    padding: 14px 28px !important;
+    transition: .35s;
+}
+
+.ios-btn-secondary:hover {
+    background: var(--card-bg) !important;
+    border-color: var(--theme-purple) !important;
+    color: var(--theme-purple) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(123, 76, 255, 0.1);
+}
+</style>
+ 
+</head>
+
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      <!-- Menu -->
+
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="index.html" class="app-brand-link">
+            <span class="app-brand-logo demo ">
+              <!-- Premium BusMitra SVG Logo -->
+              <svg width="180" height="42" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Ultra Premium Cyan to Purple Gradient (Matches your screenshot) -->
+                  <linearGradient id="premiumGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00F2FE" />
+                    <stop offset="50%" stop-color="#4FACFE" />
+                    <stop offset="100%" stop-color="#8A2BE2" />
+                  </linearGradient>
+
+                  <!-- Subtle Glow Effect -->
+                  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <!-- Modern Bus Icon -->
+                <g transform="translate(0, 2)">
+                  <!-- Main Bus Body -->
+                  <rect x="2" y="2" width="32" height="28" rx="8" fill="url(#premiumGradient)" />
+
+                  <!-- Windshield (Glass look matching dark theme) -->
+                  <rect x="6" y="8" width="24" height="10" rx="3" fill="#0F172A" />
+                  <!-- Subtle Light Glare on Windshield -->
+                  <path d="M8 10 Q 18 10 28 14" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"
+                    opacity="0.3" />
+
+                  <!-- Headlights -->
+                  <circle cx="10" cy="24" r="2.5" fill="#FFFFFF" filter="url(#glow)" />
+                  <circle cx="26" cy="24" r="2.5" fill="#FFFFFF" filter="url(#glow)" />
+
+                  <!-- Front Grill -->
+                  <rect x="15" y="23" width="6" height="2" rx="1" fill="#FFFFFF" opacity="0.6" />
+
+                  <!-- Tires -->
+                  <rect x="6" y="30" width="6" height="5" rx="2" fill="url(#premiumGradient)" />
+                  <rect x="24" y="30" width="6" height="5" rx="2" fill="url(#premiumGradient)" />
+                </g>
+
+                <!-- Brand Text -->
+                <text x="46" y="28"
+                  font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="22"
+                  font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">
+                  Bus<tspan fill="url(#premiumGradient)">Mitra</tspan>
+                </text>
+              </svg>
+            </span>
+
+          </a>
+
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <!-- Dashboard -->
+          <li class="menu-item active">
+            <a href="index.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-circle"></i>
+              <div data-i18n="Analytics">Dashboard</div>
+            </a>
+          </li>
+
+
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text">Fleet Management</span>
+          </li>
+          <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bxs-bus"></i>
+              <div data-i18n="ManageBuses">Manage Buses</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="allbuses.html" class="menu-link">
+                  <div data-i18n="AllBuses">All Buses</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="addbus.html" class="menu-link">
+                  <div data-i18n="AddNewBus">Add New Bus</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="javascript:void(0)" class="menu-link menu-toggle">
+
+                  <div data-i18n="documents">Documents & Compliance</div>
+                </a>
+                <ul class="menu-sub">
+                  <li class="menu-item">
+                    <a href="alldocuments.html" class="menu-link">
+                      <div data-i18n="viewdocuments">View Documents</div>
+                    </a>
+                  </li>
+                  <li class="menu-item">
+                    <a href="adddocument.html" class="menu-link">
+                      <div data-i18n="addnewdocument">Add New Document</div>
+                    </a>
+
+                </ul>
+              </li>
+              <li class="menu-item">
+                <a href="#" class="menu-link">
+                  <div data-i18n="busallocations">Bus Allocations</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-map-alt"></i>
+              <div data-i18n="route&stops">Route & Stops</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="allroutes.html" class="menu-link">
+                  <div data-i18n="allroutes">All Routes</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="addroutes.html" class="menu-link">
+                  <div data-i18n="addnewroute">Add New Route</div>
+                </a>
+              </li>
+             
+              <li class="menu-item">
+                <a href="routetopology.html" class="menu-link">
+                  <div data-i18n="routetopology">Route Topology</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-id-card"></i>
+              <div data-i18n="drivers">Drivers</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="alldrivers.html" class="menu-link">
+                  <div data-i18n="All Drivers">All Drivers</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="adddriver.html" class="menu-link">
+                  <div data-i18n="addnewdriver">Add New Driver</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-user-voice"></i>
+              <div data-i18n="Conductors">Conductors</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="allconductors.html" class="menu-link">
+                  <div data-i18n="All Conductors">All Conductors</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="addconductor.html" class="menu-link">
+                  <div data-i18n="addnewconductor">Add New Conductor</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <!-- Components -->
+          <li class="menu-header small text-uppercase"><span class="menu-header-text">Operations</span></li>
+          <!-- Cards -->
+          <li class="menu-item">
+            <a href="#" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-calendar-check"></i>
+              <div data-i18n="schedules">Schedules</div>
+            </a>
+          </li>
+
+
+          <li class="menu-item">
+            <a href="#" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-file"></i>
+              <div data-i18n="reports">Reports</div>
+            </a>
+          </li>
+
+          <!-- System -->
+          <li class="menu-header small text-uppercase"><span class="menu-header-text">System</span></li>
+
+
+          <!-- settings -->
+          <li class="menu-item">
+            <a href="#" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-cog"></i>
+              <div data-i18n="Settings">Settings</div>
+            </a>
+          </li>
+          <!-- Misc -->
+          <li class="menu-header small text-uppercase"><span class="menu-header-text">Misc</span></li>
+          <li class="menu-item">
+            <a href="#" target="_blank" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-support"></i>
+              <div data-i18n="Support">Support</div>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" target="_blank" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-file"></i>
+              <div data-i18n="Documentation">Documentation</div>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+
+        <nav
+          class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+          id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+              <i class="bx bx-menu bx-sm"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="text" class="form-control border-0 shadow-none" placeholder="Search..."
+                  aria-label="Search..." />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item lh-1 me-3">
+                <a href="javascript:void(0);" class="nav-link style-switcher-toggle hide-arrow" id="theme-toggle">
+                  <i class="bx bx-sm bx-moon"></i>
+                </a>
+              </li>
+
+              
+                               <!-- Notification -->
+    <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-3">
+        <a class="nav-link dropdown-toggle hide-arrow position-relative"
+            href="javascript:void(0);"
+            data-bs-toggle="dropdown">
+
+            <i class="bx bx-bell bx-sm"></i>
+
+            <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                5
+            </span>
+
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end py-0" style="width:350px;">
+        
+            <li class="dropdown-header border-bottom py-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-bold">
+                        Notifications
+                    </h6>
+        
+                    <span class="badge bg-primary">
+                        5 New
+                    </span>
+                </div>
+            </li>
+        </ul>
+</li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="#">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <span class="fw-semibold d-block">John Doe</span>
+                          <small class="text-muted">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <div class="dropdown-divider"></div>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="profile.html">
+                      <i class="bx bx-user me-2"></i>
+                      <span class="align-middle">My Profile</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="auth-login-basic.html">
+                      <i class="bx bx-power-off me-2"></i>
+                      <span class="align-middle">Log Out</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="content-wrapper">
+
+        <div class="container-xxl flex-grow-1 container-p-y">
+  
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h4 class="fw-bold mb-1"><span class="text-muted fw-light">Fleet Management /</span> Add New Bus</h4>
+      <p class="text-muted mb-0 fs-6">Register a new vehicle and its owner details to the system.</p>
+    </div>
+    <a href="all-buses.html" class="btn btn-outline-secondary rounded-pill fw-semibold shadow-sm">
+      <i class="bx bx-arrow-back me-1"></i> Back to Fleet
+    </a>
+  </div>
+
+  <form action="#" method="POST">
+    <div class="row">
+      
+      <!-- LEFT COLUMN: Bus Information -->
+      <div class="col-xl-6 col-lg-6 mb-4">
+        <div class="card premium-card h-100 border-0 shadow-sm">
+          <div class="card-header bg-transparent border-bottom py-3">
+            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+              <div class="avatar-initial rounded-3 bg-primary-subtle text-primary me-3 p-2">
+                <i class="bx bx-bus fs-4"></i>
+              </div>
+              Bus Information
+            </h5>
+          </div>
+          <div class="card-body pt-4">
+            
+            <!-- Bus Alias / Name -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider" for="busName">Bus Alias / Name <span class="text-danger">*</span></label>
+              <input type="text" id="busName" class="form-control custom-input" placeholder="e.g., Rajdhani Express" required />
+            </div>
+            
+            <!-- Registration No. (RTO) -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider" for="regNo">Registration No. (RTO) <span class="text-danger">*</span></label>
+              <input type="text" id="regNo" class="form-control custom-input text-uppercase" placeholder="E.G., PB-10-AB-1234" required />
+            </div>
+
+            <!-- Bus Front Picture -->
+            <div class="mb-2 mt-2">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider">Bus Front Picture <span class="text-danger">*</span></label>
+              <div class="upload-zone text-center p-5" style="border-color: rgba(91, 176, 255, 0.4); background-color: rgba(91, 176, 255, 0.02);">
+                <div class="upload-icon mb-3">
+                  <i class="bx bx-image-add text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h6 class="fw-bold mb-1 text-dark">Upload Photo</h6>
+                <p class="text-muted small mb-0">Browse or drag image here (JPG, PNG)</p>
+                <input type="file" class="upload-input" accept=".jpg, .jpeg, .png" required />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Owner Information -->
+      <div class="col-xl-6 col-lg-6 mb-4">
+        <div class="card premium-card h-100 border-0 shadow-sm">
+          <div class="card-header bg-transparent border-bottom py-3">
+            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+              <div class="avatar-initial rounded-3 bg-warning-subtle text-warning me-3 p-2">
+                <i class="bx bx-user-circle fs-4"></i>
+              </div>
+              Owner Information
+            </h5>
+          </div>
+          <div class="card-body pt-4">
+            
+            <!-- Owner Full Name -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider" for="ownerName">Owner Full Name <span class="text-danger">*</span></label>
+              <input type="text" id="ownerName" class="form-control custom-input" placeholder="Legal Name" required />
+            </div>
+
+            <!-- Contact Number -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider" for="contactNo">Contact Number <span class="text-danger">*</span></label>
+              <div class="input-group input-group-merge">
+                <span class="input-group-text bg-primary-subtle text-primary border-end-0 fw-bold">+91</span>
+                <input type="tel" id="contactNo" class="form-control custom-input border-start-0 ps-3" placeholder="98765 43210" required />
+              </div>
+            </div>
+
+            <!-- Complete Address -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider" for="ownerAddress">Complete Address</label>
+              <textarea id="ownerAddress" class="form-control custom-input" rows="2" placeholder="House No, Street, City, State"></textarea>
+            </div>
+
+            <!-- Owner Passport Photo -->
+            <div class="mb-2 mt-2">
+              <label class="form-label fw-semibold text-muted text-uppercase tracking-wider">Owner Passport Photo</label>
+              <div class="upload-zone text-center p-4">
+                <div class="upload-icon mb-2">
+                  <i class="bx bxs-user-badge text-primary" style="font-size: 2.8rem;"></i>
+                </div>
+                <h6 class="fw-bold mb-1 text-dark text-uppercase" style="letter-spacing: 0.5px;">Upload Portrait</h6>
+                <p class="text-muted small mb-0">Clear face photo (JPG, PNG)</p>
+                <input type="file" class="upload-input" accept=".jpg, .jpeg, .png" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+     <div class="d-flex flex-column flex-md-row justify-content-end gap-3 mt-4">
+
+        <button
+
+            class="btn btn-outline-secondary rounded-pill px-4 w-100 w-md-auto">
+
+            Cancel
+
+        </button>
+
+
+
+        <button
+
+            class="btn btn-primary rounded-pill px-5 w-100 w-md-auto">
+
+            <i class="bx bx-check-circle me-1"></i>
+
+            Save Bus
+
+        </button>
+
+    </div>
+  </form>
+
+</div>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+    <script>
+    function showFileName(input, displayId) {
+      const displayElement = document.getElementById(displayId);
+      if (input.files && input.files[0]) {
+        displayElement.querySelector('span').textContent = input.files[0].name;
+        displayElement.style.display = 'block';
+      } else {
+        displayElement.style.display = 'none';
+      }
+    }
+
+    function resetFileNames() {
+      document.getElementById('busPicName').style.display = 'none';
+      document.getElementById('ownerPicName').style.display = 'none';
+    }
+  </script>
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>
